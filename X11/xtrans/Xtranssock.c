@@ -1369,7 +1369,7 @@ TRANS(SocketINETCreateListener) (XtransConnInfo ciptr, const char *port,
 #endif
 	((struct sockaddr_in *)&sockname)->sin_family = AF_INET;
 	((struct sockaddr_in *)&sockname)->sin_port = htons(sport);
-	((struct sockaddr_in *)&sockname)->sin_addr.s_addr = htonl(INADDR_ANY);
+	((struct sockaddr_in *)&sockname)->sin_addr.s_addr = htonl(INADDR_LOOPBACK);
     } else {
 #ifdef IPv6
 	namelen = sizeof (struct sockaddr_in6);
@@ -1378,7 +1378,7 @@ TRANS(SocketINETCreateListener) (XtransConnInfo ciptr, const char *port,
 #endif
 	((struct sockaddr_in6 *)&sockname)->sin6_family = AF_INET6;
 	((struct sockaddr_in6 *)&sockname)->sin6_port = htons(sport);
-	((struct sockaddr_in6 *)&sockname)->sin6_addr = in6addr_any;
+	((struct sockaddr_in6 *)&sockname)->sin6_addr = in6addr_loopback;
 #else
         prmsg (1,
                "SocketINETCreateListener: unsupported address family %d\n",
