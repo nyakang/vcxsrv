@@ -16,3 +16,15 @@ Validation: inspected SocketINETCreateListener and confirmed both server
 address families bind loopback. Linux source assertions pass. Windows build,
 listener inspection, authenticated/rejected X11 handshakes and desktop smoke
 validation are required before signing or publishing the component.
+
+## Configurable parser build tools
+
+The mhmake lexer/parser generation scripts resolve win_flex and win_bison from
+PATH and Python from PYTHON3 (default python.exe). Propagate generation errors
+instead of reporting success with missing sources. This removes the developer
+machine's C:\winflexbison and C:\Python39 assumptions.
+
+Validation: Windows CI built freetype, OpenSSL and pthreads successfully, then
+identified the missing hard-coded tool paths. Script inspection confirms that
+both generator and Python failures propagate. The updated full Windows build
+and actual runtime smoke tests remain required before publication.
