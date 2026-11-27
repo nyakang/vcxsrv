@@ -32,3 +32,16 @@ and actual runtime smoke tests remain required before publication.
 The XKB and XWin parser generation scripts use the same PATH-based tool
 resolution and error propagation. Validated by reviewing all remaining
 winflexbison references; native compilation is covered by the component CI.
+
+## Native POSIX generation without a WSL distribution
+
+Route the atom and keyboard-data generators through POSIX_SHELL (default wsl,
+retaining upstream behavior). Native Windows CI supplies Git Bash explicitly.
+Normalize the XKB install prefix with cygpath when available, fail immediately
+on generator errors, and omit optional gettext translations of keyboard-layout
+metadata. The runtime keyboard definitions and compatibility rules are retained.
+
+Validation: the atom generator runs successfully under Bash on Linux. Windows CI
+identified the original WSL dependency after compiling the parser tools, native
+dependencies and X server sources. Native Windows generation and runtime tests
+remain part of the component validation workflow.

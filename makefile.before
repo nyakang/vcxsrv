@@ -1,3 +1,5 @@
+POSIX_SHELL ?= wsl
+
 ifndef DEBUG
 DEBUG=0
 endif

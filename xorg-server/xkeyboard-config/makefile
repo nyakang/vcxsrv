@@ -6,7 +6,7 @@ DESTDIR=$(MHMAKECONF)\xorg-server\xkbdata
 
 $(DESTDIR):
 	mkdir -p $(DESTDIR)
-	wsl ./build.sh
+	$(POSIX_SHELL) ./build.sh
 
 SUBDIRS = compat geometry keycodes symbols types
 
