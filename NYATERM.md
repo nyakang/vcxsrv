@@ -45,3 +45,15 @@ Validation: the atom generator runs successfully under Bash on Linux. Windows CI
 identified the original WSL dependency after compiling the parser tools, native
 dependencies and X server sources. Native Windows generation and runtime tests
 remain part of the component validation workflow.
+
+## Portable Mesa parser generation
+
+Resolve the remaining Mesa GLSL and assembly parser generators from PATH,
+matching the other parser scripts. Windows CI run 45979098913 successfully
+linked VcXsrv and generated Mesa sources before exposing these remaining
+C:/winflexbison paths. Both Mesa makefile.srcs files now retain the original
+generator arguments while resolving the pinned winflexbison installation.
+
+Validation: git diff --check and a repository-wide tracked-file search confirm
+that no active parser command still uses the fixed winflexbison directory.
+The full Windows build and runtime smoke tests are rerun by component CI.
