@@ -28,3 +28,7 @@ Validation: Windows CI built freetype, OpenSSL and pthreads successfully, then
 identified the missing hard-coded tool paths. Script inspection confirms that
 both generator and Python failures propagate. The updated full Windows build
 and actual runtime smoke tests remain required before publication.
+
+The XKB and XWin parser generation scripts use the same PATH-based tool
+resolution and error propagation. Validated by reviewing all remaining
+winflexbison references; native compilation is covered by the component CI.
